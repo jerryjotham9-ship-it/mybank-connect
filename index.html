@@ -1,94 +1,78 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#102747">
-<title>MyBank Connect | Global Banking Dashboard</title>
+<title>MyBank Connect</title>
 <style>
-:root{--navy:#102747;--blue:#1769d2;--blue2:#eaf2ff;--ink:#17263c;--muted:#718096;--line:#e6ebf2;--bg:#f4f7fb;--white:#fff;--green:#16865b}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
-button{font:inherit;cursor:pointer}.app{min-height:100vh}.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100vw - 1240px)/2));position:sticky;top:0;z-index:5}
-.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:18px;letter-spacing:-.4px}.logo{width:39px;height:39px;border-radius:12px;background:var(--blue);display:grid;place-items:center;color:#fff;font-size:21px}.brand small{display:block;font-size:9px;color:var(--muted);letter-spacing:1.5px;margin-top:2px}
-.top-right{display:flex;align-items:center;gap:14px}.demo-pill{font-size:11px;font-weight:800;color:#8a5b00;background:#fff4d6;border-radius:20px;padding:7px 11px}.avatar{width:36px;height:36px;border-radius:50%;background:#dce9ff;color:#1455b5;display:grid;place-items:center;font-weight:800}
-.shell{max-width:1240px;margin:0 auto;padding:30px 22px 60px}.welcome{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:24px}.welcome h1{font-size:27px;margin:0 0 6px;letter-spacing:-.8px}.welcome p{margin:0;color:var(--muted);font-size:14px}.date{color:var(--muted);font-size:12px}
-.grid{display:grid;grid-template-columns:1.55fr .9fr;gap:20px}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:21px;box-shadow:0 4px 18px rgba(25,55,95,.035)}
-.balance-card{background:linear-gradient(120deg,#102747,#174d91);color:#fff;border:0;position:relative;overflow:hidden;min-height:205px}.balance-card:after{content:"";position:absolute;width:270px;height:270px;border:1px solid #ffffff20;border-radius:50%;right:-55px;top:-125px;box-shadow:0 0 0 32px #ffffff08,0 0 0 65px #ffffff06}
-.balance-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}.eyebrow{font-size:11px;letter-spacing:1.3px;color:#c3d7f2;font-weight:700}.eye{border:1px solid #ffffff50;background:#ffffff12;color:#fff;border-radius:9px;padding:7px 10px}
-.total{font-size:35px;font-weight:800;letter-spacing:-1.2px;margin:17px 0 7px;position:relative;z-index:1}.sub{font-size:12px;color:#c3d7f2;position:relative;z-index:1}.balance-foot{display:flex;gap:25px;margin-top:22px;position:relative;z-index:1}.balance-foot span{display:block;font-size:10px;color:#c3d7f2;margin-bottom:4px}.balance-foot strong{font-size:13px}
-.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.section-head h2{font-size:16px;margin:0}.link-btn{border:0;background:none;color:var(--blue);font-size:12px;font-weight:700}
-.accounts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.account{border:1px solid var(--line);border-radius:14px;padding:15px;min-width:0}.bankline{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:800}.bankicon{width:31px;height:31px;border-radius:9px;display:grid;place-items:center;color:#fff;font-weight:900}.account .number{font-size:11px;color:var(--muted);margin:12px 0 16px}.account .money{font-size:17px;font-weight:800;letter-spacing:-.4px;white-space:nowrap}.account .currency{font-size:10px;color:var(--muted);margin-top:4px}
-.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.quick button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 8px;color:var(--ink);font-size:11px;font-weight:700}.quick button span{display:block;font-size:19px;color:var(--blue);margin-bottom:5px}
-.side-stack{display:grid;gap:20px;align-content:start}.security{display:flex;gap:11px;align-items:flex-start;background:#effaf5;border:1px solid #d5f0e2;padding:13px;border-radius:12px}.security b{font-size:12px;color:#126b49}.security p{font-size:11px;line-height:1.5;color:#477663;margin:4px 0 0}
-.activity{display:grid;gap:0}.tx{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line);gap:12px}.tx:last-child{border:0;padding-bottom:0}.tx-left{display:flex;align-items:center;gap:10px;min-width:0}.tx-icon{width:34px;height:34px;border-radius:11px;background:#edf3fc;color:#1769d2;display:grid;place-items:center;font-weight:800}.tx-name{font-size:12px;font-weight:750}.tx-meta{font-size:10px;color:var(--muted);margin-top:4px}.amount{font-size:12px;font-weight:800;white-space:nowrap}.positive{color:var(--green)}
-.notice{display:none;margin-top:13px;background:#fff7e6;border:1px solid #f4dfad;color:#75520d;border-radius:10px;padding:11px;font-size:12px;line-height:1.5}
-.footer{max-width:1240px;margin:0 auto;padding:0 22px 30px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:15px}
-@media(max-width:850px){.grid{grid-template-columns:1fr}.accounts{grid-template-columns:1fr}.account{display:grid;grid-template-columns:1fr auto;align-items:center}.account .number{margin:5px 0}.account .money{grid-column:2;grid-row:1/3}.account .currency{grid-column:2}.side-stack{grid-template-columns:1fr}}
-@media(max-width:520px){.topbar{padding:0 15px}.shell{padding:22px 15px 40px}.welcome{align-items:flex-start;flex-direction:column}.welcome h1{font-size:23px}.date{display:none}.total{font-size:30px}.balance-foot{gap:16px}.panel{padding:16px}.footer{padding:0 15px 22px;flex-direction:column}}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f1f5fb;color:#172b4d}
+header{background:#123b78;color:white;padding:25px 20px;border-radius:0 0 22px 22px}
+header h2{margin:0 0 8px}
+.balance{background:#2056a0;padding:22px;border-radius:15px;margin-top:22px}
+.balance h1{font-size:30px;margin:12px 0}
+main{padding:20px}
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+button{border:0;border-radius:12px;padding:16px;background:#fff;color:#174b91;font-size:15px;font-weight:bold;cursor:pointer}
+button:active{background:#dceaff}
+section{background:white;padding:17px;border-radius:14px;margin-top:20px}
+.transaction{padding:13px 0;border-bottom:1px solid #eee}
+footer{text-align:center;padding:20px;color:#667}
 </style>
 </head>
 <body>
-<div class="app">
-<header class="topbar">
-  <div class="brand"><div class="logo">⌂</div><div>MyBank Connect<small>GLOBAL BANKING MANAGEMENT</small></div></div>
-  <div class="top-right"><span class="demo-pill">DEMO MODE</span><div class="avatar" title="Demo profile">JJ</div></div>
-</header>
-<main class="shell">
-  <div class="welcome"><div><h1>Welcome to your dashboard, Jerry</h1><p>See your connected accounts in one secure place.</p></div><div class="date">Founder preview · Sample data only</div></div>
-  <div class="grid">
-    <div>
-      <section class="panel balance-card">
-        <div class="balance-top"><span class="eyebrow">TOTAL BALANCE · SAMPLE ACCOUNTS</span><button class="eye" id="toggleBalance" type="button">Hide balance</button></div>
-        <div class="total" id="totalBalance">₦850,000.00</div><div class="sub">Combined display value · illustrative only</div>
-        <div class="balance-foot"><div><span>CONNECTED ACCOUNTS</span><strong>3 accounts</strong></div><div><span>DISPLAY CURRENCY</span><strong>NGN · Nigerian naira</strong></div></div>
-      </section>
-      <section class="panel" style="margin-top:20px">
-        <div class="section-head"><h2>Your accounts</h2><button class="link-btn" id="addAccount">＋ Add account</button></div>
-        <div class="accounts">
-          <article class="account"><div class="bankline"><span class="bankicon" style="background:#bd8b20">A</span>Access Bank</div><div class="number">•••• 4821</div><div><div class="money balance-value">₦500,000.00</div><div class="currency">NGN · Sample balance</div></div></article>
-          <article class="account"><div class="bankline"><span class="bankicon" style="background:#d52e36">U</span>UBA</div><div class="number">•••• 1936</div><div><div class="money balance-value">₦250,000.00</div><div class="currency">NGN · Sample balance</div></div></article>
-          <article class="account"><div class="bankline"><span class="bankicon" style="background:#e97832">G</span>GTBank</div><div class="number">•••• 7250</div><div><div class="money balance-value">₦100,000.00</div><div class="currency">NGN · Sample balance</div></div></article>
-        </div>
-        <div class="quick">
-          <button type="button" id="viewTransactions"><span>⇄</span>Transactions</button>
-          <button type="button" id="currencyInfo"><span>◎</span>Currencies</button>
-          <button type="button" id="securityInfo"><span>♧</span>Security</button>
-        </div>
-        <div class="notice" id="notice" role="status"></div>
-      </section>
-    </div>
-    <aside class="side-stack">
-      <section class="panel"><div class="section-head"><h2>Recent activity</h2><span style="font-size:10px;color:#718096">SAMPLE</span></div>
-        <div class="activity">
-          <div class="tx"><div class="tx-left"><div class="tx-icon">↓</div><div><div class="tx-name">Transfer received</div><div class="tx-meta">Access Bank · Today, 10:30 AM</div></div></div><div class="amount positive">+₦50,000</div></div>
-          <div class="tx"><div class="tx-left"><div class="tx-icon">↗</div><div><div class="tx-name">Payment</div><div class="tx-meta">UBA · Yesterday</div></div></div><div class="amount">−₦15,000</div></div>
-          <div class="tx"><div class="tx-left"><div class="tx-icon">↓</div><div><div class="tx-name">Deposit</div><div class="tx-meta">GTBank · 22 Nov</div></div></div><div class="amount positive">+₦25,000</div></div>
-        </div>
-      </section>
-      <section class="panel"><div class="section-head"><h2>Global-ready by design</h2><span>🌍</span></div>
-        <p style="font-size:12px;color:#718096;line-height:1.6;margin:0 0 14px">The product is planned for multiple countries and currencies. Live bank connections must be added through regulated, authorized providers in each supported market.</p>
-        <div class="security"><div style="font-size:19px">✓</div><div><b>Demo safety notice</b><p>This preview does not connect to banks, collect credentials, or initiate transfers. Never enter a bank password, PIN, or one-time code here.</p></div></div>
-      </section>
-    </aside>
-  </div>
-</main>
-<footer class="footer"><span>© 2026 MyBank Connect · Brand concept by Jerry Jotham</span><span>Preview only · Not a bank or payment service</span></footer>
+<header>
+<h2>MyBank Connect</h2>
+<p>Welcome to your demo banking app</p>
+<div class="balance">
+<p>Available Balance (DEMO)</p>
+<h1 id="balance">₦250,000.00</h1>
+<p>Account: 1234567890</p>
 </div>
+</header>
+<main>
+<h3>Quick Services</h3>
+<div class="actions">
+<button onclick="deposit()">Deposit</button>
+<button onclick="withdraw()">Withdraw</button>
+<button onclick="transfer()">Transfer</button>
+<button onclick="history()">History</button>
+</div>
+<section>
+<h3>Recent Transactions</h3>
+<div id="transactions">
+<p>No new transactions</p>
+</div>
+</section>
+</main>
+<footer>MyBank Connect · Demo Application Only</footer>
 <script>
-const toggle=document.getElementById('toggleBalance');
-let visible=true;
-toggle.addEventListener('click',()=>{
- visible=!visible;
- document.getElementById('totalBalance').textContent=visible?'₦850,000.00':'••••••••';
- document.querySelectorAll('.balance-value').forEach((el,i)=>el.textContent=visible?['₦500,000.00','₦250,000.00','₦100,000.00'][i]:'••••••••');
- toggle.textContent=visible?'Hide balance':'Show balance';
-});
-const notice=document.getElementById('notice');
-function showNotice(message){notice.textContent=message;notice.style.display='block';}
-document.getElementById('addAccount').addEventListener('click',()=>showNotice('Bank connection is not enabled in this preview. A secure, authorized banking provider and country-by-country compliance review are required before connecting real accounts.'));
-document.getElementById('viewTransactions').addEventListener('click',()=>showNotice('You are viewing illustrative transaction records. Live transaction feeds are not connected.'));
-document.getElementById('currencyInfo').addEventListener('click',()=>showNotice('Multi-currency support is part of the product plan. Exchange rates and currency conversion will require a reliable financial data provider.'));
-document.getElementById('securityInfo').addEventListener('click',()=>showNotice('Production security will require secure authentication, encryption, access controls, independent testing, and authorized bank integrations.'));
+let balance=250000;
+let transactions=[];
+function update(){
+document.getElementById("balance").textContent=
+"₦"+balance.toLocaleString("en-NG",{minimumFractionDigits:2});
+document.getElementById("transactions").innerHTML=
+transactions.length ? transactions.map(t=>"<div class='transaction'>"+t+"</div>").join("") : "<p>No new transactions</p>";
+}
+function deposit(){
+let n=Number(prompt("Enter demo deposit amount"));
+if(n>0){balance+=n;transactions.unshift("Deposit: +₦"+n.toLocaleString("en-NG"));update();}
+}
+function withdraw(){
+let n=Number(prompt("Enter demo withdrawal amount"));
+if(n>0 && n<=balance){balance-=n;transactions.unshift("Withdrawal: -₦"+n.toLocaleString("en-NG"));update();}
+else alert("Invalid amount or insufficient demo balance");
+}
+function transfer(){
+let n=Number(prompt("Enter demo transfer amount"));
+if(n>0 && n<=balance){balance-=n;transactions.unshift("Demo transfer: -₦"+n.toLocaleString("en-NG"));update();}
+else alert("Invalid amount or insufficient demo balance");
+}
+function history(){
+alert(transactions.length ? transactions.join("\n") : "No transactions yet");
+}
 </script>
 </body>
 </html>
