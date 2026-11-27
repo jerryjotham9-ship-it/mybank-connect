@@ -3,75 +3,95 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MyBank Connect</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f1f5fb;color:#172b4d}
-header{background:#123b78;color:white;padding:25px 20px;border-radius:0 0 22px 22px}
-header h2{margin:0 0 8px}
-.balance{background:#2056a0;padding:22px;border-radius:15px;margin-top:22px}
-.balance h1{font-size:30px;margin:12px 0}
+body{margin:0;background:#f1f5fa;font-family:Arial,sans-serif;color:#172b4d}
+header{background:#123d78;color:white;padding:25px 20px 35px;border-radius:0 0 25px 25px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:22px;font-weight:bold}
+.profile{background:#fff;color:#123d78;border-radius:50%;padding:12px}
+.welcome{margin-top:25px;color:#d9e8ff}
+.card{background:linear-gradient(135deg,#2464b5,#102d60);padding:22px;border-radius:18px;margin-top:20px;box-shadow:0 8px 20px #102d6030}
+.small{font-size:12px;color:#dceaff}
+.amount{font-size:30px;font-weight:bold;margin:12px 0}
+.account{font-size:13px;color:#e2edff}
 main{padding:20px}
-.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-button{border:0;border-radius:12px;padding:16px;background:#fff;color:#174b91;font-size:15px;font-weight:bold;cursor:pointer}
-button:active{background:#dceaff}
-section{background:white;padding:17px;border-radius:14px;margin-top:20px}
-.transaction{padding:13px 0;border-bottom:1px solid #eee}
-footer{text-align:center;padding:20px;color:#667}
+h3{font-size:17px}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.action{background:white;border:0;border-radius:14px;padding:18px 5px;color:#174b91;font-weight:bold;box-shadow:0 3px 12px #00000009}
+.action span{display:block;font-size:23px;margin-bottom:8px}
+.panel{background:white;border-radius:16px;padding:18px;margin-top:22px}
+.transaction{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid #edf0f4;font-size:13px}
+.green{color:#15965c;font-weight:bold}
+.orange{color:#d97706;font-weight:bold}
+footer{text-align:center;color:#8190a4;font-size:12px;padding:25px}
 </style>
 </head>
 <body>
 <header>
-<h2>MyBank Connect</h2>
-<p>Welcome to your demo banking app</p>
-<div class="balance">
-<p>Available Balance (DEMO)</p>
-<h1 id="balance">₦250,000.00</h1>
-<p>Account: 1234567890</p>
+<div class="top">
+<div class="logo">MyBank Connect</div>
+<div class="profile">👤</div>
+</div>
+<div class="welcome">Welcome back, Customer!</div>
+<div class="card">
+<div class="small">AVAILABLE BALANCE · DEMO</div>
+<div class="amount" id="balance">₦250,000.00</div>
+<div class="account">Account number: 1234567890</div>
+<div class="account">Account name: Demo Customer</div>
 </div>
 </header>
 <main>
 <h3>Quick Services</h3>
 <div class="actions">
-<button onclick="deposit()">Deposit</button>
-<button onclick="withdraw()">Withdraw</button>
-<button onclick="transfer()">Transfer</button>
-<button onclick="history()">History</button>
+<button class="action" onclick="transfer()"><span>↗</span>Transfer</button>
+<button class="action" onclick="deposit()"><span>＋</span>Deposit</button>
+<button class="action" onclick="withdraw()"><span>↓</span>Withdraw</button>
 </div>
-<section>
+<div class="panel">
 <h3>Recent Transactions</h3>
 <div id="transactions">
-<p>No new transactions</p>
+<p>No transactions yet</p>
 </div>
-</section>
+</div>
 </main>
-<footer>MyBank Connect · Demo Application Only</footer>
+<footer>MyBank Connect · Demonstration application only</footer>
 <script>
 let balance=250000;
 let transactions=[];
+function money(n){
+return "₦"+n.toLocaleString("en-NG",{minimumFractionDigits:2});
+}
 function update(){
-document.getElementById("balance").textContent=
-"₦"+balance.toLocaleString("en-NG",{minimumFractionDigits:2});
+document.getElementById("balance").textContent=money(balance);
 document.getElementById("transactions").innerHTML=
-transactions.length ? transactions.map(t=>"<div class='transaction'>"+t+"</div>").join("") : "<p>No new transactions</p>";
+transactions.length?transactions.map(t=>"<div class='transaction'>"+t+"</div>").join(""):"<p>No transactions yet</p>";
 }
 function deposit(){
 let n=Number(prompt("Enter demo deposit amount"));
-if(n>0){balance+=n;transactions.unshift("Deposit: +₦"+n.toLocaleString("en-NG"));update();}
+if(Number.isFinite(n)&&n>0){
+balance+=n;
+transactions.unshift("<span>Demo deposit</span><span class='green'>+"+money(n)+"</span>");
+update();
+}
 }
 function withdraw(){
 let n=Number(prompt("Enter demo withdrawal amount"));
-if(n>0 && n<=balance){balance-=n;transactions.unshift("Withdrawal: -₦"+n.toLocaleString("en-NG"));update();}
-else alert("Invalid amount or insufficient demo balance");
+if(Number.isFinite(n)&&n>0&&n<=balance){
+balance-=n;
+transactions.unshift("<span>Demo withdrawal</span><span class='orange'>-"+money(n)+"</span>");
+update();
+}else if(n>0){alert("Invalid amount or insufficient demo balance");}
 }
 function transfer(){
 let n=Number(prompt("Enter demo transfer amount"));
-if(n>0 && n<=balance){balance-=n;transactions.unshift("Demo transfer: -₦"+n.toLocaleString("en-NG"));update();}
-else alert("Invalid amount or insufficient demo balance");
-}
-function history(){
-alert(transactions.length ? transactions.join("\n") : "No transactions yet");
+if(Number.isFinite(n)&&n>0&&n<=balance){
+balance-=n;
+transactions.unshift("<span>Demo transfer</span><span class='orange'>-"+money(n)+"</span>");
+update();
+}else if(n>0){alert("Invalid amount or insufficient demo balance");}
 }
 </script>
 </body>
