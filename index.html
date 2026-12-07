@@ -149,6 +149,38 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+
+const emailInput = document.getElementById("customer-email");
+const passwordInput = document.getElementById("customer-password");
+const message = document.getElementById("auth-message");
+
+document.getElementById("register-btn").addEventListener("click", async () => {
+  try {
+    await createUserWithEmailAndPassword(
+      auth,
+      emailInput.value.trim(),
+      passwordInput.value
+    );
+    message.textContent = "Demo account created successfully!";
+  } catch (error) {
+    message.textContent = error.message;
+  }
+});
+
+document.getElementById("login-btn").addEventListener("click", async () => {
+  try {
+    await signInWithEmailAndPassword(
+      auth,
+      emailInput.value.trim(),
+      passwordInput.value
+    );
+    message.textContent = "Demo login successful!";
+  } catch (error) {
+    message.textContent = error.message;
+  }
+});
+  
+  
 </script>
 
   
